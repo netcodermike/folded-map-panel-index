@@ -1,0 +1,40 @@
+{
+  "column_widths": [
+    50,
+    35,
+    45
+  ],
+  "row_heights": [
+    35,
+    25
+  ],
+  "order": "snake",
+  "fold_tolerance": 0.25,
+  "references": [
+    {
+      "label": "Boardwalk",
+      "x": 24,
+      "y": 15
+    },
+    {
+      "label": "Breakwater",
+      "x": 50,
+      "y": 35
+    },
+    {
+      "label": "Lookout",
+      "x": 85.1,
+      "y": 44
+    },
+    {
+      "label": "Jetty edge",
+      "x": 130,
+      "y": 60
+    },
+    {
+      "label": "Off map",
+      "x": -0.1,
+      "y": 40
+    }
+  ]
+}
