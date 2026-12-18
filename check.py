@@ -45,3 +45,22 @@ rejects({"column_widths": [0], "row_heights": [2], "references": [{"label": "A",
 rejects({"column_widths": [1], "row_heights": [2], "references": [{"label": "A", "x": 0, "y": True}]})
 
 print("Synthetic sample and edge cases passed.")
+
+root = Path(__file__).resolve().parent
+with TemporaryDirectory() as directory:
+    path = Path(directory) / "case.json"
+    data = json.loads((root / "sample.json").read_text(encoding="utf-8"))
+    data.update({'references': [{'label': 'Fold', 'x': 50, 'y': 10}, {'label': 'Away', 'x': -1, 'y': 5}]})
+    path.write_text(json.dumps(data), encoding="utf-8-sig")
+    args = [sys.executable, "app.py"] + [str(path)]
+    text = subprocess.check_output(args, cwd=root, timeout=30)
+    assert b"Review labels:" in text
+    args.append("--json")
+    actual = json.loads(subprocess.check_output(args, cwd=root, timeout=30))
+    assert actual["review_labels"] == ['Fold', 'Away'], actual
+
+    data.update({'column_widths': [0]})
+    path.write_text(json.dumps(data), encoding="utf-8")
+    bad = subprocess.run(args, cwd=root, capture_output=True, timeout=30)
+    assert bad.returncode == 2 and bad.stderr and not bad.stdout, bad
+print("review_labels and input validation passed.")

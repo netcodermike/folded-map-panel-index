@@ -27,7 +27,7 @@ def main():
     parser.add_argument("--json", action="store_true", help="write the complete structured result")
     args = parser.parse_args()
     try:
-        data = json.loads(args.input.read_text(encoding="utf-8"), parse_float=Decimal,
+        data = json.loads(args.input.read_text(encoding="utf-8-sig"), parse_float=Decimal,
                           object_pairs_hook=object_from_pairs, parse_constant=invalid_constant)
         if not isinstance(data, dict):
             raise ValueError("the input must be a JSON object")

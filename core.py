@@ -65,7 +65,8 @@ def analyze(data):
         candidates.sort(key=lambda candidate: candidate["panel"])
         status = "outside" if not candidates else "ambiguous" if len(candidates) > 1 else "assigned"
         results.append({"label": label, "x": float(x), "y": float(y), "status": status, "panels": candidates})
-    return {"columns": count, "rows": len(rows) - 1, "order": order,
+    return {"review_labels": [row["label"] for row in results if row["status"] != "assigned"],
+            "columns": count, "rows": len(rows) - 1, "order": order,
             "width": float(columns[-1]), "height": float(rows[-1]), "references": results}
 
 
@@ -78,4 +79,5 @@ def render(report):
         position = f'({entry["x"]:g}, {entry["y"]:g})'
         panels = ", ".join(f'P{panel["panel"]:02d}' for panel in entry["panels"]) or "--"
         rows.append(f'{entry["label"]:<18} {position:<20} {entry["status"]:<13} {panels}')
+    rows.append(f'Review labels: {report["review_labels"]}')
     return "\n".join(rows)
